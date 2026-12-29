@@ -30,8 +30,23 @@ gloss, ...). See `README.md` for usage and layout.
 
 ## Sources
 
-- filamentcolors.xyz (CC BY 4.0) and Open Filament Database (MIT). Keep attribution in the panel,
-  the READMEs and `CATALOG-LICENSE.txt`.
+`./sync.sh` merges both into one catalog (about 20,000 filaments). One file per source in
+`crates/sync/src/`, behind the trait in `source.rs`.
+
+| | [filamentcolors.xyz](https://filamentcolors.xyz) | [Open Filament Database](https://openfilamentdatabase.org) |
+|---|---|---|
+| Size | about 3,400 | about 16,700 |
+| Fetched from | `/api/swatch/`, paged, about 1 request/s | one `all.json.gz` download |
+| Finish | guessed from type and colour names | from the database's `traits`, names as fallback |
+| Catalog key | `filamentcolors:<swatch id>` | `openfilament:<from uuid>` (survives renames) |
+| Licence | CC BY 4.0 | MIT |
+
+- The same filament can appear once from each source, with slightly different colours. They are
+  not merged.
+- filamentcolors' version stamp only moves when a swatch is added: `--force` picks up corrections.
+  Its maintainer pays for hosting, so don't sync in a loop.
+- A failure in either source fails the whole sync and keeps the old catalog.
+- Keep attribution in the panel, the READMEs and `CATALOG-LICENSE.txt`.
 - Do not scrape 3dfilamentprofiles.com: no public API, bot protection, and its database is a
   protected compilation. Revisit only with the owner's permission.
 
