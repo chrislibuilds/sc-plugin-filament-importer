@@ -1,7 +1,7 @@
 {
  "id": "filament-library",
  "name": "Filament Library",
- "version": "0.1.1",
+ "version": "0.1.2",
  "description": "Search, organise and apply 3D printing filaments as materials.",
  "capabilities": [
   "commands@0.2",
