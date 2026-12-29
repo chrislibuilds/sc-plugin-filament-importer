@@ -1,0 +1,46 @@
+# SolidCraft filament library plugin
+
+Scope: import filaments with type and colour, and show finish differences (matte, silk, PETG
+gloss, ...). See `README.md` for usage and layout.
+
+## Build and test
+
+- **Rust runs only in Docker.** Never install a toolchain on the host.
+  `./build.sh <cmd>`, `./package.sh`, `./sync.sh`.
+- Before reporting a change as done:
+  ```sh
+  ./build.sh cargo test --workspace --locked
+  ./build.sh cargo clippy --workspace --all-targets --locked -- -D warnings
+  ./package.sh
+  CLI=/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli
+  $CLI plugin check dist/filament-library
+  $CLI plugin test dist/filament-library --require-cases
+  ```
+- Run headless experiments isolated (`--plugins-dir`, `SOLIDCRAFT_SETTINGS_DIR`,
+  `SOLIDCRAFT_RECOVERY_DIR`), never against `~/Library/Application Support/SolidCraft`.
+
+## SolidCraft limits that shape the design
+
+- Plugins have **no network**. `sync.sh` writes the catalog; the plugin reads it from a granted folder.
+- One file read is at most 1 MiB, so the catalog is split (`catalog.tsv`, `catalog-2.tsv`, ...,
+  max 12). A missing middle part silently ends the search there.
+- The user library lives in plugin user storage (64 KiB).
+- Selected bodies are drawn in the highlight colour, so panel Apply deselects them.
+- A changed `plugin.json` needs a reinstall with the catalog folder approved again.
+
+## Sources
+
+- filamentcolors.xyz (CC BY 4.0) and Open Filament Database (MIT). Keep attribution in the panel,
+  the READMEs and `CATALOG-LICENSE.txt`.
+- Do not scrape 3dfilamentprofiles.com: no public API, bot protection, and its database is a
+  protected compilation. Revisit only with the owner's permission.
+
+## Release
+
+Bump `version` in `plugin/plugin.json` and `crates/*/Cargo.toml` (then update `Cargo.lock`), commit,
+and push a tag `vX.Y.Z` matching `plugin.json`. `.github/workflows/release.yml` publishes the zip.
+
+## Parked
+
+Finishing stages and layer-line rendering were removed on 2026-12-29, to be revisited. The old code
+is in `.snapshots/` (local only, gitignored).
