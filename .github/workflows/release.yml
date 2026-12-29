@@ -16,7 +16,7 @@ env:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
@@ -58,13 +58,34 @@ jobs:
           "$CLI" plugin check dist/filament-library.zip
           "$CLI" plugin test dist/filament-library --require-cases
 
+      # After the plugin checks, and allowed to fail: a source being down must not
+      # hold back the plugin release.
+      - name: Build the filament catalog
+        id: catalog
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          ./sync.sh
+          cd dist/catalog
+          zip -qX ../filament-catalog.zip catalog*.tsv CATALOG-LICENSE.txt
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          CATALOG: ${{ steps.catalog.outcome }}
         run: |
           # SolidCraft looks for <id>-<version>.zip when installing or updating from a release.
           asset="filament-library-$VERSION.zip"
           cp dist/filament-library.zip "dist/$asset"
-          gh release create "$GITHUB_REF_NAME" "dist/$asset" --verify-tag --generate-notes \
+          assets=("dist/$asset")
+          notes="Install $asset in SolidCraft (Preferences > Plugins)."
+          if [ "$CATALOG" = success ]; then
+            assets+=(dist/filament-catalog.zip)
+            notes+=" Unzip filament-catalog.zip into a permanent folder and choose that folder for **catalog** during the install. It holds the filament data as of this release, from filamentcolors.xyz (CC BY 4.0) and Open Filament Database (MIT); keep CATALOG-LICENSE.txt with it."
+          else
+            echo "::warning::the filament catalog could not be built; releasing without it"
+            notes+=" The filament catalog is not attached: create it with ./sync.sh from this repository."
+          fi
+          gh release create "$GITHUB_REF_NAME" "${assets[@]}" --verify-tag --generate-notes \
             --title "Filament Library $VERSION" \
-            --notes "Install $asset in SolidCraft (Preferences > Plugins). The filament catalog is not included: create it with ./sync.sh from this repository."
+            --notes "$notes"

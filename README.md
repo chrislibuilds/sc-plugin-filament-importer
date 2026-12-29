@@ -14,25 +14,46 @@ app window.
 - **Library** of your own filaments: group, filter, edit, delete and add manually.
 - **Looks** by finish: standard (PETG glossier than PLA), matte, silk, sparkle and translucent.
 
-## Quick start
+## Install
 
-You need Docker and SolidCraft. No Rust installation is needed.
+The plugin needs two things: the plugin zip and a folder with the filament catalog. Plugins have
+no network access, so the catalog is local files.
+
+### From a release
+
+No Docker needed. Download both from the
+[releases page](https://github.com/chrislibuilds/sc-plugin-filament-importer/releases):
+
+- `filament-library-<version>.zip`: the plugin. Leave it zipped.
+- `filament-catalog.zip`: the catalog. Unzip it into a permanent folder.
+
+The catalog holds the filament data as of that release. A release without `filament-catalog.zip`
+(v0.1.1 and earlier, or when a source was down during the build) needs the catalog from source.
+
+### From source
+
+You need Docker. No Rust installation is needed.
 
 ```sh
 ./sync.sh       # download the catalog to dist/catalog/
 ./package.sh    # build dist/filament-library.zip
 ```
 
-Then, in SolidCraft:
+Then copy `dist/catalog` to a permanent folder outside `dist/`.
 
-1. Copy `dist/catalog` to a permanent folder outside `dist/`.
-2. Open Preferences › Plugins › **Install plugin…** and pick `dist/filament-library.zip`.
-3. Choose your permanent folder for **catalog** and click **Install**.
-4. Open the panel: **Manage** tab › Plugins › *Filament library*.
+### In SolidCraft
 
-Plugins have no network access, so the catalog is local files: `catalog.tsv`, `catalog-2.tsv`, ...
-(each under SolidCraft's 1 MiB per-file read limit). To refresh them, run `./sync.sh` and replace
-your folder's `catalog*` files with all of the new ones.
+1. Open Preferences › Plugins › **Install plugin…** and pick the plugin zip.
+2. Choose your catalog folder (the one holding `catalog.tsv`) for **catalog** and click **Install**.
+3. Open the panel: **Manage** tab › Plugins › *Filament library*.
+
+To update the plugin, install the newer zip the same way and check the folder.
+
+### Refreshing the catalog
+
+Replace all `catalog*` files in your folder with the new ones, from a newer release's
+`filament-catalog.zip` or from `./sync.sh`. Don't mix old and new files: the catalog is split into
+`catalog.tsv`, `catalog-2.tsv`, ... (each under SolidCraft's 1 MiB per-file read limit).
 
 ## Layout
 
@@ -69,5 +90,6 @@ $CLI plugin test dist/filament-library --require-cases
   ([MIT](https://github.com/SimplyPrint/open-filament-database/blob/main/LICENSE)). Missing or wrong
   filament? [Add it there](https://openfilamentdatabase.org).
 
-The catalog is downloaded to your machine and is not part of this repository. `./sync.sh` writes
-the credits and licence text beside it, in `CATALOG-LICENSE.txt`; keep that file with copies.
+The catalog is not part of this repository; it is downloaded by `./sync.sh` or attached to a
+release. The credits and licence text are beside it, in `CATALOG-LICENSE.txt`; keep that file with
+copies.

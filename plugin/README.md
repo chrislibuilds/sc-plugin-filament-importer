@@ -6,21 +6,20 @@ their colour and finish. Built and tested with SolidCraft 0.76.0.
 Filament data from [filamentcolors.xyz](https://filamentcolors.xyz) (CC BY 4.0). Filament data from
 [Open Filament Database](https://openfilamentdatabase.org) (MIT).
 
-## Build
-
-Only Docker is needed:
-
-    ./package.sh        # -> dist/filament-library/ and dist/filament-library.zip
-
 ## Install
 
-1. Create the catalog: `./sync.sh` (plugins have no network, so the catalog is local files,
-   `catalog.tsv`, `catalog-2.tsv`, ...). Note the folder it writes to (by default `dist/catalog`).
-2. SolidCraft › Preferences › Plugins › **Install plugin…** › `dist/filament-library.zip`.
+You need the plugin zip and a catalog folder (plugins have no network access, so the catalog is
+local files: `catalog.tsv`, `catalog-2.tsv`, ...).
+
+1. Get both, either way:
+   - **From a release:** download `filament-library-<version>.zip` and `filament-catalog.zip`;
+     unzip the catalog into a permanent folder.
+   - **From source** (only Docker is needed): `./package.sh` builds `dist/filament-library.zip`,
+     `./sync.sh` writes the catalog to `dist/catalog`. Copy that folder somewhere outside `dist/`.
+2. SolidCraft › Preferences › Plugins › **Install plugin…** › the plugin zip.
 3. For the folder **catalog** choose the folder holding `catalog.tsv` (read access), then **Install**.
 
-After an update, install again and check the folder. If `dist/` gets cleaned, or you want the
-catalog elsewhere, pick a folder outside `dist/` and point the sync tool at it.
+After an update, install again and check the folder.
 
 ## Use
 

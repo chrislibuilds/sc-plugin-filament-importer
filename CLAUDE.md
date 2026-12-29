@@ -53,7 +53,9 @@ gloss, ...). See `README.md` for usage and layout.
 ## Release
 
 Bump `version` in `plugin/plugin.json` and `crates/*/Cargo.toml` (then update `Cargo.lock`), commit,
-and push a tag `vX.Y.Z` matching `plugin.json`. `.github/workflows/release.yml` publishes the zip.
+and push a tag `vX.Y.Z` matching `plugin.json`. `.github/workflows/release.yml` publishes the
+plugin zip and `filament-catalog.zip`, built by running `./sync.sh` during the release. The catalog
+step may fail without blocking the release, so check that the asset is there.
 
 ## Parked
 
