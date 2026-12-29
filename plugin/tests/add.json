@@ -1,0 +1,27 @@
+{
+ "entry": "add",
+ "params": {
+  "key": "filamentcolors:2",
+  "group": "Desk"
+ },
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "already": false,
+    "filament": {
+     "id": "filamentcolors:2",
+     "material_name": "Bambu Lab Charcoal (PLA matte) [filamentcolors:2]"
+    }
+   }
+  }
+ }
+}

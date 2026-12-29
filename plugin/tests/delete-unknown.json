@@ -1,0 +1,11 @@
+{
+ "entry": "delete",
+ "params": {
+  "id": "manual:9"
+ },
+ "grants": {},
+ "expect": {
+  "error": "invalid_input",
+  "message": "no filament"
+ }
+}

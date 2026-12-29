@@ -1,0 +1,12 @@
+{
+ "entry": "add-manual",
+ "params": {
+  "name": "Ivory",
+  "hex": "ivory"
+ },
+ "grants": {},
+ "expect": {
+  "error": "invalid_input",
+  "message": "colour"
+ }
+}

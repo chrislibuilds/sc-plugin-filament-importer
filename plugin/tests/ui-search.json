@@ -1,0 +1,26 @@
+{
+ "entry": "ui-search",
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "ui_event": {
+  "panel": "filaments",
+  "event": "change",
+  "path": "/q/query",
+  "row": null,
+  "value": {
+   "text": "petg"
+  }
+ },
+ "expect": {
+  "reply": {
+   "result": {}
+  }
+ }
+}

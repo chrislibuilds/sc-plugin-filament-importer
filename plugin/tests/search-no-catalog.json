@@ -1,0 +1,19 @@
+{
+ "entry": "search",
+ "params": {
+  "query": "pla"
+ },
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "empty"
+   }
+  ]
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "sync.sh"
+ }
+}

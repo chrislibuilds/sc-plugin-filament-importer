@@ -1,0 +1,244 @@
+{
+ "root": 0,
+ "nodes": [
+  {
+   "widget": {
+    "group": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "widget": {
+    "form": {
+     "bind": "/status",
+     "fields": [
+      {
+       "key": "message",
+       "label": "Status",
+       "kind": "text",
+       "choices": [],
+       "on_change": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "widget": {
+    "tabs": [
+     {
+      "label": "Search",
+      "child": 3
+     },
+     {
+      "label": "Library",
+      "child": 8
+     }
+    ]
+   }
+  },
+  {
+   "widget": {
+    "group": [
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "widget": {
+    "form": {
+     "bind": "/q",
+     "fields": [
+      {
+       "key": "query",
+       "label": "Search",
+       "kind": "text",
+       "choices": [],
+       "on_change": "ui-search"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "widget": {
+    "toolbar": [
+     {
+      "label": "Add to library",
+      "icon": null,
+      "entry": "ui-add"
+     },
+     {
+      "label": "Refresh",
+      "icon": null,
+      "entry": "open"
+     }
+    ]
+   }
+  },
+  {
+   "widget": {
+    "table": {
+     "bind": "/search",
+     "row_id": "id",
+     "columns": [
+      {
+       "key": "colour",
+       "label": "Colour",
+       "unit": null
+      },
+      {
+       "key": "maker",
+       "label": "Maker",
+       "unit": null
+      },
+      {
+       "key": "material",
+       "label": "Material",
+       "unit": null
+      },
+      {
+       "key": "finish",
+       "label": "Finish",
+       "unit": null
+      },
+      {
+       "key": "hex",
+       "label": "Hex",
+       "unit": null
+      },
+      {
+       "key": "source",
+       "label": "Source",
+       "unit": null
+      }
+     ],
+     "select": "single",
+     "on_select": null,
+     "on_edit": null
+    }
+   }
+  },
+  {
+   "widget": {
+    "text": "Filament data from filamentcolors.xyz (CC BY 4.0). Filament data from Open Filament Database (https://openfilamentdatabase.org). Needs the catalog folder: run ./sync.sh and approve that folder at install."
+   }
+  },
+  {
+   "widget": {
+    "group": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "widget": {
+    "form": {
+     "bind": "/f",
+     "fields": [
+      {
+       "key": "filter",
+       "label": "Filter",
+       "kind": "text",
+       "choices": [],
+       "on_change": "ui-filter"
+      },
+      {
+       "key": "group_by",
+       "label": "Group by",
+       "kind": "choice",
+       "choices": [
+        "Group",
+        "Material",
+        "Manufacturer"
+       ],
+       "on_change": "ui-filter"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "widget": {
+    "toolbar": [
+     {
+      "label": "Apply to selection",
+      "icon": null,
+      "entry": "ui-apply"
+     },
+     {
+      "label": "Edit",
+      "icon": null,
+      "entry": "ui-edit"
+     },
+     {
+      "label": "Add manually",
+      "icon": null,
+      "entry": "ui-new"
+     },
+     {
+      "label": "Delete",
+      "icon": null,
+      "entry": "ui-delete"
+     }
+    ]
+   }
+  },
+  {
+   "widget": {
+    "table": {
+     "bind": "/library",
+     "row_id": "id",
+     "columns": [
+      {
+       "key": "colour",
+       "label": "Colour",
+       "unit": null
+      },
+      {
+       "key": "maker",
+       "label": "Maker",
+       "unit": null
+      },
+      {
+       "key": "material",
+       "label": "Material",
+       "unit": null
+      },
+      {
+       "key": "finish",
+       "label": "Finish",
+       "unit": null
+      },
+      {
+       "key": "hex",
+       "label": "Hex",
+       "unit": null
+      },
+      {
+       "key": "group",
+       "label": "Group",
+       "unit": null
+      }
+     ],
+     "select": "single",
+     "on_select": null,
+     "on_edit": "ui-edit"
+    }
+   }
+  },
+  {
+   "widget": {
+    "text": "Filament data from filamentcolors.xyz (CC BY 4.0). Filament data from Open Filament Database (https://openfilamentdatabase.org)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "entry": "search",
+ "params": {
+  "query": "pla"
+ },
+ "grants": {},
+ "expect": {
+  "error": "permission_denied",
+  "message": "catalog"
+ }
+}

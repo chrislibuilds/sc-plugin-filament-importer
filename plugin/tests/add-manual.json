@@ -1,0 +1,20 @@
+{
+ "entry": "add-manual",
+ "params": {
+  "name": "Ivory",
+  "hex": "#FFFFF0",
+  "finish": "silk"
+ },
+ "grants": {},
+ "expect": {
+  "reply": {
+   "result": {
+    "filament": {
+     "id": "manual:1",
+     "hex": "#fffff0",
+     "finish": "silk"
+    }
+   }
+  }
+ }
+}

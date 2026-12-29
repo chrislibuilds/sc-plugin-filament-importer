@@ -1,0 +1,20 @@
+{
+ "entry": "open",
+ "params": {},
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "count": 0
+   }
+  }
+ }
+}

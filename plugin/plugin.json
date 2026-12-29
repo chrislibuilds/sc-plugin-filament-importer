@@ -1,0 +1,412 @@
+{
+ "id": "filament-library",
+ "name": "Filament Library",
+ "version": "0.1.0",
+ "description": "Search, organise and apply 3D printing filaments as materials.",
+ "capabilities": [
+  "commands@0.2",
+  "ui@0.1",
+  "user-storage@0.1",
+  "forms@0.1"
+ ],
+ "runtime": {
+  "module": "filament-library.wasm",
+  "commands": [
+   "selection.get",
+      "select.clear",
+   "material.list",
+   "material.create",
+   "material.edit",
+   "material.assign",
+   "appearance.assign"
+  ],
+  "permissions": {
+   "files": [
+    {
+     "name": "catalog",
+     "read": true
+    }
+   ]
+  },
+  "entries": [
+   {
+    "name": "open",
+    "effect": "read",
+    "title": "Filament library",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {},
+     "x-solidcraft-dialog": false
+    },
+    "slots": [
+     {
+      "kind": "ribbon",
+      "name": "Manage"
+     }
+    ],
+    "description": "Show the Filaments panel"
+   },
+   {
+    "name": "search",
+    "effect": "read",
+    "title": "Search filament catalog",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "query": {
+       "type": "string",
+       "title": "Search",
+       "maxLength": 100
+      },
+      "limit": {
+       "type": "integer",
+       "title": "At most",
+       "minimum": 1,
+       "maximum": 200,
+       "default": 50
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   },
+   {
+    "name": "add",
+    "effect": "edit",
+    "title": "Add catalog filament",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "key": {
+       "type": "string",
+       "title": "Catalog key",
+       "maxLength": 80
+      },
+      "group": {
+       "type": "string",
+       "title": "Group",
+       "maxLength": 40
+      }
+     },
+     "required": [
+      "key"
+     ]
+    },
+    "description": "key: source:id as search returns it"
+   },
+   {
+    "name": "add-manual",
+    "effect": "edit",
+    "title": "Add filament manually",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "type": "string",
+       "title": "Colour name",
+       "maxLength": 80,
+       "default": "New filament"
+      },
+      "manufacturer": {
+       "type": "string",
+       "title": "Manufacturer",
+       "maxLength": 80
+      },
+      "group": {
+       "type": "string",
+       "title": "Group",
+       "maxLength": 40
+      },
+      "material": {
+       "type": "string",
+       "title": "Material",
+       "maxLength": 20,
+       "default": "PLA"
+      },
+      "finish": {
+       "type": "string",
+       "title": "Finish",
+       "enum": [
+        "standard",
+        "matte",
+        "silk",
+        "sparkle",
+        "translucent"
+       ],
+       "default": "standard"
+      },
+      "hex": {
+       "type": "string",
+       "title": "Colour (#rrggbb)",
+       "maxLength": 7,
+       "default": "#808080"
+      },
+      "roughness": {
+       "type": "number",
+       "title": "Roughness (0 = automatic)",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "notes": {
+       "type": "string",
+       "title": "Notes",
+       "maxLength": 200
+      }
+     },
+     "required": [
+      "name",
+      "hex"
+     ]
+    }
+   },
+   {
+    "name": "list",
+    "effect": "read",
+    "title": "List library filaments",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "filter": {
+       "type": "string",
+       "title": "Filter",
+       "maxLength": 100
+      },
+      "group_by": {
+       "type": "string",
+       "title": "Group by",
+       "enum": [
+        "Group",
+        "Material",
+        "Manufacturer"
+       ],
+       "default": "Group"
+      }
+     }
+    }
+   },
+   {
+    "name": "edit",
+    "effect": "edit",
+    "title": "Edit library filament",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "title": "Filament id",
+       "maxLength": 80
+      },
+      "name": {
+       "type": "string",
+       "title": "Colour name",
+       "maxLength": 80
+      },
+      "manufacturer": {
+       "type": "string",
+       "title": "Manufacturer",
+       "maxLength": 80
+      },
+      "group": {
+       "type": "string",
+       "title": "Group",
+       "maxLength": 40
+      },
+      "material": {
+       "type": "string",
+       "title": "Material",
+       "maxLength": 20
+      },
+      "finish": {
+       "type": "string",
+       "title": "Finish",
+       "enum": [
+        "standard",
+        "matte",
+        "silk",
+        "sparkle",
+        "translucent"
+       ]
+      },
+      "hex": {
+       "type": "string",
+       "title": "Colour (#rrggbb)",
+       "maxLength": 7
+      },
+      "roughness": {
+       "type": "number",
+       "title": "Roughness (0 = automatic)",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "notes": {
+       "type": "string",
+       "title": "Notes",
+       "maxLength": 200
+      }
+     },
+     "required": [
+      "id"
+     ]
+    }
+   },
+   {
+    "name": "delete",
+    "effect": "edit",
+    "title": "Delete library filament",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "title": "Filament id",
+       "maxLength": 80
+      },
+      "name": {
+       "type": "string",
+       "title": "Filament",
+       "maxLength": 161
+      }
+     },
+     "required": [
+      "id"
+     ]
+    }
+   },
+   {
+    "name": "apply",
+    "effect": "edit",
+    "title": "Apply filament to bodies",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "title": "Filament id",
+       "maxLength": 80
+      },
+      "bodies": {
+       "type": "array",
+       "title": "Bodies",
+       "items": {
+        "type": "string"
+       },
+       "description": "Body names; left out: the selected bodies"
+      }
+     },
+     "required": [
+      "id"
+     ]
+    }
+   },
+   {
+    "name": "ui-search",
+    "effect": "edit",
+    "title": "Panel: search",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {},
+     "x-solidcraft-dialog": false
+    }
+   },
+   {
+    "name": "ui-add",
+    "effect": "edit",
+    "title": "Panel: add",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {},
+     "x-solidcraft-dialog": false
+    }
+   },
+   {
+    "name": "ui-filter",
+    "effect": "edit",
+    "title": "Panel: filter",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {},
+     "x-solidcraft-dialog": false
+    }
+   },
+   {
+    "name": "ui-edit",
+    "effect": "edit",
+    "title": "Panel: edit",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {},
+     "x-solidcraft-dialog": false
+    }
+   },
+   {
+    "name": "ui-new",
+    "effect": "edit",
+    "title": "Panel: add manually",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {},
+     "x-solidcraft-dialog": false
+    }
+   },
+   {
+    "name": "ui-delete",
+    "effect": "edit",
+    "title": "Panel: delete",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {},
+     "x-solidcraft-dialog": false
+    }
+   },
+   {
+    "name": "ui-apply",
+    "effect": "edit",
+    "title": "Panel: apply",
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": true,
+     "properties": {},
+     "x-solidcraft-dialog": false
+    }
+   }
+  ],
+  "ui": {
+   "ui_version": 1,
+   "workspaces": [],
+   "panels": [
+    {
+     "id": "filaments",
+     "title": "Filaments",
+     "zones": [
+      "right",
+      "bottom"
+     ],
+     "default_height": 520,
+     "layout": {
+      "file": "layouts/filaments.json"
+     }
+    }
+   ]
+  },
+  "limits": {
+   "fuel": 2000000000,
+   "memory_mib": 64,
+   "deadline_ms": 15000
+  }
+ }
+}

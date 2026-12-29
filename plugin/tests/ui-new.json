@@ -1,0 +1,23 @@
+{
+ "entry": "ui-new",
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "ui_event": {
+  "panel": "filaments",
+  "event": "press",
+  "path": "ui-new",
+  "row": null,
+  "value": null
+ },
+ "expect": {
+  "error": "any",
+  "message": "requires the app form"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "entry": "add",
+ "params": {
+  "key": "filamentcolors:9"
+ },
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "no filament"
+ }
+}

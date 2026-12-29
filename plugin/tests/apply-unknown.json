@@ -1,0 +1,23 @@
+{
+ "entry": "apply",
+ "params": {
+  "id": "manual:9",
+  "bodies": [
+   "Body1"
+  ]
+ },
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "design": "box.sc",
+ "expect": {
+  "error": "invalid_input",
+  "message": "no filament"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "entry": "ui-edit",
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "ui_event": {
+  "panel": "filaments",
+  "event": "press",
+  "path": "ui-edit",
+  "row": null,
+  "value": null
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "select a filament"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "entry": "search",
+ "params": {
+  "query": "pla matte"
+ },
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "count": 1,
+    "results": [
+     {
+      "key": "filamentcolors:2",
+      "hex": "#333333"
+     }
+    ]
+   }
+  }
+ }
+}

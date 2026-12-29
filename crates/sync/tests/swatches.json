@@ -1,0 +1,73 @@
+{
+ "count": 4,
+ "next": "x",
+ "previous": null,
+ "results": [
+  {
+   "id": 1,
+   "slug": "acme-red-pla-1",
+   "manufacturer": {
+    "name": "Acme"
+   },
+   "color_name": "Red",
+   "filament_type": {
+    "name": "PLA Matte",
+    "parent_type": {
+     "name": "PLA"
+    }
+   },
+   "color_parent": "RED",
+   "alt_color_parent": null,
+   "hex_color": "AABBCC"
+  },
+  {
+   "id": 2,
+   "slug": "../x",
+   "manufacturer": {
+    "name": "Acme"
+   },
+   "color_name": "Water",
+   "filament_type": {
+    "name": "PETG",
+    "parent_type": {
+     "name": "PETG"
+    }
+   },
+   "color_parent": "RED",
+   "alt_color_parent": "TRN",
+   "hex_color": "112233"
+  },
+  {
+   "id": 3,
+   "slug": "acme-red-pla-3",
+   "manufacturer": {
+    "name": "Acme"
+   },
+   "color_name": "Broken",
+   "filament_type": {
+    "name": "PLA",
+    "parent_type": {
+     "name": "PLA"
+    }
+   },
+   "color_parent": "RED",
+   "alt_color_parent": null,
+   "hex_color": null
+  },
+  {
+   "id": 4,
+   "slug": "acme-red-pla-4",
+   "manufacturer": {
+    "name": "Acme"
+   },
+   "color_name": "Plain",
+   "filament_type": {
+    "name": "PCTG",
+    "parent_type": null
+   },
+   "color_parent": "RED",
+   "alt_color_parent": null,
+   "hex_color": "000000"
+  }
+ ]
+}

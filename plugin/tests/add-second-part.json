@@ -1,0 +1,27 @@
+{
+ "entry": "add",
+ "params": {
+  "key": "openfilament:0123456789abcdef"
+ },
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "already": false,
+    "filament": {
+     "id": "openfilament:0123456789abcdef",
+     "material": "ABS / ASA",
+     "material_name": "Prusament Prusament ASA Lipstick Red (ABS / ASA) [openfilament:0123456789abcdef]"
+    }
+   }
+  }
+ }
+}

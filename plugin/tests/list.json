@@ -1,0 +1,12 @@
+{
+ "entry": "list",
+ "params": {},
+ "grants": {},
+ "expect": {
+  "reply": {
+   "result": {
+    "count": 0
+   }
+  }
+ }
+}

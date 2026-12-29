@@ -1,0 +1,70 @@
+# Pushing a version tag (v1.2.3) builds the plugin, checks it and publishes a GitHub release.
+# The tag must match "version" in plugin/plugin.json.
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write
+
+env:
+  SOLIDCRAFT_VERSION: "0.76.0"
+  SOLIDCRAFT_CLI_SHA256: "223e920db124747d6df5f3317d051c2f8ee2fe21f37e1873889454be6d26019b"
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Tag must match the plugin version
+        run: |
+          version=$(jq -r .version plugin/plugin.json)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match plugin.json version $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Test
+        run: ./build.sh cargo test --workspace --locked
+
+      - name: Lint
+        run: ./build.sh cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Build package
+        run: ./package.sh
+
+      - name: Get the SolidCraft CLI
+        run: |
+          file=solidcraft-cli-$SOLIDCRAFT_VERSION-linux-x86_64.tar.gz
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o "$file" \
+            "https://github.com/tangency-labs/solidcraft/releases/download/v$SOLIDCRAFT_VERSION/$file"
+          echo "$SOLIDCRAFT_CLI_SHA256  $file" | sha256sum -c -
+          mkdir solidcraft && tar -xzf "$file" -C solidcraft
+          cli=$(find "$PWD/solidcraft" -type f -name solidcraft-cli | head -n1)
+          test -x "$cli"
+          echo "CLI=$cli" >> "$GITHUB_ENV"
+
+      - name: Check and test the plugin
+        run: |
+          "$CLI" plugin check dist/filament-library
+          "$CLI" plugin check dist/filament-library.zip
+          "$CLI" plugin test dist/filament-library --require-cases
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # SolidCraft looks for <id>-<version>.zip when installing or updating from a release.
+          asset="filament-library-$VERSION.zip"
+          cp dist/filament-library.zip "dist/$asset"
+          gh release create "$GITHUB_REF_NAME" "dist/$asset" --verify-tag --generate-notes \
+            --title "Filament Library $VERSION" \
+            --notes "Install $asset in SolidCraft (Preferences > Plugins). The filament catalog is not included: create it with ./sync.sh from this repository."

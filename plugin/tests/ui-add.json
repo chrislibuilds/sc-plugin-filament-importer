@@ -1,0 +1,26 @@
+{
+ "entry": "ui-add",
+ "grants": {
+  "folders": [
+   {
+    "name": "catalog",
+    "read": true,
+    "from": "catalog"
+   }
+  ]
+ },
+ "ui_event": {
+  "panel": "filaments",
+  "event": "press",
+  "path": "ui-add",
+  "row": "filamentcolors:1",
+  "value": null
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "filament": "filamentcolors:1"
+   }
+  }
+ }
+}

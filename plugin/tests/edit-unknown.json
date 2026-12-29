@@ -1,0 +1,12 @@
+{
+ "entry": "edit",
+ "params": {
+  "id": "manual:9",
+  "name": "x"
+ },
+ "grants": {},
+ "expect": {
+  "error": "invalid_input",
+  "message": "no filament"
+ }
+}
